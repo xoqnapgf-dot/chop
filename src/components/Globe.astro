@@ -27,10 +27,17 @@ const series = await getCollection('series');
 const countryOf = new Map(artists.map((a) => [a.id, a.data.country.toLowerCase()]));
 const sceneGeo = new Map(scenes.map((s) => [s.id, s.data.geo as [number, number]]));
 const pairCount = new Map<string, number>();
-const songs: string[][] = [
-  ...tracks.map((t) => t.data.artists.map((a) => a.id)),
-  ...series.flatMap((s) => s.data.episodes.map((ep) => ep.lineup.map((r) => (r.includes('@') ? r.slice(r.lastIndexOf('@') + 1) : '')).filter(Boolean))),
-];
+// 同一首歌可能既在曲库里、又是某个系列的一集：按曲目 id 合并两边的名单，只算一次
+const bySong = new Map(tracks.map((t) => [t.id, new Set(t.data.artists.map((a) => a.id))]));
+for (const s of series) {
+  for (const ep of s.data.episodes) {
+    const key = ep.track ?? `${s.id}:${ep.no}`;
+    const ids = bySong.get(key) ?? new Set<string>();
+    for (const r of ep.lineup) if (r.includes('@')) ids.add(r.slice(r.lastIndexOf('@') + 1));
+    bySong.set(key, ids);
+  }
+}
+const songs = [...bySong.values()].map((ids) => [...ids]);
 for (const ids of songs) {
   const cs = [...new Set(ids.map((id) => countryOf.get(id)).filter((c): c is string => !!c && sceneGeo.has(c)))].sort();
   for (let i = 0; i < cs.length; i++) for (let j = i + 1; j < cs.length; j++) pairCount.set(`${cs[i]}|${cs[j]}`, (pairCount.get(`${cs[i]}|${cs[j]}`) ?? 0) + 1);

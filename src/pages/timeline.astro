@@ -69,6 +69,11 @@ const byYear = (scene: 'world' | 'china', y: number) => events.filter((e) => e.d
           {years.map((y) => <span class="yb-tick">{y % 10 === 0 ? `’${String(y).slice(2)}` : ''}</span>)}
         </div>
       </div>
+      <!-- 手机上圆点太小不好点，另给一个按事件跳转的选择器 -->
+      <select class="ev-jump mt-4 min-h-11 w-full rounded-xl border border-line bg-surface px-3 text-sm sm:hidden" aria-label="按事件跳转">
+        <option value="">按事件跳转…</option>
+        {[...events].sort((a, b) => a.data.year - b.data.year).map((e) => <option value={e.id}>{e.data.year} · {e.data.title}</option>)}
+      </select>
     </figure>
 
     <nav class="decades sticky top-16 z-20 -mx-4 mt-8 flex gap-2 overflow-x-auto border-y border-line px-4 py-3 md:mx-0" aria-label="按年代跳转" data-pagefind-ignore>
@@ -303,6 +308,14 @@ const byYear = (scene: 'world' | 'china', y: number) => events.filter((e) => e.d
     opacity: 1;
     transform: none;
   }
+  /* 打印时还没滚到的卡片也要印出来 */
+  @media print {
+    .tl.js-reveal .event {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
 
   /* 桌面端：每个年代里世界排左栏、中国区排右栏，两栏顶部对齐，各自按时间往下排 */
   @media (min-width: 900px) {
@@ -389,6 +402,25 @@ const byYear = (scene: 'world' | 'china', y: number) => events.filter((e) => e.d
     updateProgress();
   };
   btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? '')));
+
+  // 要跳去的事件被分区筛掉了，就先切回"全部"，不然跳过去什么也看不到
+  const reveal = (id: string) => {
+    const el = document.getElementById(id);
+    if (el && el.style.display === 'none') apply('');
+    el?.classList.add('in');
+    return el;
+  };
+  document.querySelector('.yearbar')?.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a.yb-dot');
+    if (a) reveal(a.hash.slice(1));
+  });
+  document.querySelector<HTMLSelectElement>('.ev-jump')?.addEventListener('change', (e) => {
+    const sel = e.target as HTMLSelectElement;
+    if (!sel.value) return;
+    reveal(sel.value);
+    location.hash = sel.value;
+    sel.value = '';
+  });
 
   // 卡片进入视口时滑入；已经在视口里的、或者带着 #锚点跳进来的，立即显示
   if ('IntersectionObserver' in window) {

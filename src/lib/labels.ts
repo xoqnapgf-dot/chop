@@ -56,7 +56,7 @@ export const SPEED_KIND = {
 
 export const WINDOW = {
   burst: { name: '爆发', desc: '约 0.7–2 秒内的峰值，SPS 社区常用口径；满 1 秒含金量最高', order: 1 },
-  short: { name: '短段', desc: '3–15 秒的一段', order: 2 },
+  short: { name: '短段', desc: '约 2–15 秒的一段（比爆发长、不到整段）', order: 2 },
   long: { name: '整段平均', desc: '15 秒以上的整段主歌或整段表演', order: 3 },
   unknown: { name: '口径不明', desc: '来源没说测了多长', order: 4 },
 } as const;

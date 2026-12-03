@@ -5,12 +5,16 @@ import SpeedChart from '@/components/SpeedChart.astro';
 import SpeedRules from '@/components/SpeedRules.astro';
 import VideoShelf from '@/components/VideoShelf.astro';
 import { url } from '@/lib/url';
-import { displayName } from '@/lib/labels';
+import { displayName, WINDOW } from '@/lib/labels';
 
 const artists = await getCollection('artists');
-// 只拿"已证实"的数据做对比基准
+// 只拿"已证实"、按每秒音节计的数据做对比基准；带上测量窗口，页面上标出来，爆发和整段平均不混着看
 const refs = artists
-  .flatMap((a) => a.data.speed.filter((s) => s.confidence === 'verified').map((s) => ({ name: displayName(a.data), label: s.label, v: s.value })))
+  .flatMap((a) =>
+    a.data.speed
+      .filter((s) => s.confidence === 'verified' && s.unit === 'syl/s')
+      .map((s) => ({ name: displayName(a.data), label: s.label, v: s.value, win: WINDOW[s.window].name })),
+  )
   .sort((a, b) => b.v - a.v);
 
 const subdivisions = [
@@ -91,7 +95,7 @@ const subdivisions = [
               <input id="accent" type="checkbox" checked class="size-4 accent-[var(--accent)]" />
               重拍加重
             </label>
-            <span class="text-xs text-ink-3">快捷键：空格 播放/停止</span>
+            <span class="text-xs text-ink-3">选中播放按钮后，按空格或回车播放/停止</span>
           </div>
         </div>
 
@@ -103,7 +107,7 @@ const subdivisions = [
 
           <div class="mt-8">
             <p class="eyebrow mb-1">离你最近的已证实纪录</p>
-            <p class="mb-3 text-xs text-ink-3">只列当前速度上下各 3 条，拖动 BPM 或换细分会跟着变。</p>
+            <p class="mb-3 text-xs text-ink-3">列出离当前速度最近的 6 条，某一侧不够时从另一侧补齐；每条后面标了测量窗口，爆发和整段平均不能直接比。</p>
             <ul id="compare" class="grid gap-3"></ul>
           </div>
         </div>
@@ -113,7 +117,7 @@ const subdivisions = [
 
   <!-- ============ 语速计算器 ============ -->
   <section class="container-x mt-10" data-hue="orange">
-    <div id="calc" class="card p-6 md:p-10" data-refs={JSON.stringify(refs)}>
+    <div id="calc" class="card p-6 md:p-10">
       <p class="eyebrow">03 · Speed calculator</p>
       <h2 class="mt-3 text-2xl font-semibold md:text-3xl">语速计算器</h2>
       <p class="mt-3 max-w-2xl text-ink-2">贴一段歌词，按下计时器从第一个字开始念，念完再按一下。中文和韩文按字计，英文按音节估算。</p>
@@ -142,9 +146,9 @@ const subdivisions = [
             <input id="secs" type="number" min="0.1" step="0.01" value="3" inputmode="decimal" class="mt-2 w-full bg-transparent font-display text-4xl font-semibold tabular-nums outline-none" />
           </div>
           <div class="rounded-2xl bg-accent p-5 text-accent-ink">
-            <p class="font-mono text-xs uppercase tracking-widest opacity-70">你的语速</p>
+            <p class="font-mono text-xs uppercase tracking-widest">你的语速</p>
             <p class="mt-1 font-display text-5xl font-semibold tabular-nums"><span id="you">0</span><span class="ml-2 font-sans text-sm font-normal">音节/秒</span></p>
-            <p id="you-note" class="mt-2 text-sm opacity-80"></p>
+            <p id="you-note" class="mt-2 text-sm"></p>
           </div>
         </div>
       </div>
@@ -263,7 +267,7 @@ const subdivisions = [
 </style>
 
 <script>
-  type Ref = { name: string; label: string; v: number };
+  type Ref = { name: string; label: string; v: number; win: string };
 
   // ---------------- 节拍细分器 ----------------
   let ctx: AudioContext | undefined;
@@ -306,7 +310,7 @@ const subdivisions = [
         .map((r) => {
           const pct = Math.min(100, (rate / r.v) * 100);
           return `<li><div class="flex justify-between text-sm"><span class="text-ink">${r.name}</span><span class="font-mono tabular-nums text-ink-2">${Math.round((rate / r.v) * 100)}%</span></div>
-          <p class="mb-1.5 text-xs text-ink-3">${r.label} · ${r.v}</p><div class="bar"><span style="width:${pct}%"></span></div></li>`;
+          <p class="mb-1.5 text-xs text-ink-3">${r.label} · ${r.win} · ${r.v}</p><div class="bar"><span style="width:${pct}%"></span></div></li>`;
         })
         .join('');
     };
@@ -386,14 +390,6 @@ const subdivisions = [
     });
     playBtn.onclick = () => (playing ? stop() : start());
 
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement;
-      if (e.code === 'Space' && !/INPUT|TEXTAREA|BUTTON/.test(t.tagName)) {
-        e.preventDefault();
-        playing ? stop() : start();
-      }
-    };
-    document.addEventListener('keydown', onKey);
     // 离开页面时停掉声音
     window.addEventListener('pagehide', stop);
 
@@ -413,7 +409,6 @@ const subdivisions = [
   function initCalc() {
     const root = document.getElementById('calc');
     if (!root) return;
-    const refs: Ref[] = JSON.parse(root.dataset.refs!);
     const lyrics = root.querySelector<HTMLTextAreaElement>('#lyrics')!;
     const secs = root.querySelector<HTMLInputElement>('#secs')!;
     const timerBtn = root.querySelector<HTMLButtonElement>('#timer')!;
@@ -428,15 +423,23 @@ const subdivisions = [
       const en = (text.match(/[A-Za-z']+/g) ?? []).reduce((n, w) => n + enSyllables(w), 0);
       const total = han + hangul + en;
       const s = Number(secs.value);
-      const rate = s > 0 ? total / s : 0;
       $('c-han').textContent = String(han);
       $('c-hangul').textContent = String(hangul);
       $('c-en').textContent = String(en);
       $('syl').textContent = String(total);
+      // 用时为空、为 0 或低于 0.1 秒都不算
+      const valid = secs.value !== '' && s >= 0.1 && secs.validity.valid;
+      secs.setAttribute('aria-invalid', String(!valid));
+      if (!valid) {
+        $('you').textContent = '—';
+        $('you-note').textContent = '请输入至少 0.1 秒的用时。';
+        return;
+      }
+      const rate = total / s;
       $('you').textContent = rate.toFixed(2);
-      const top = refs[0];
-      $('you-note').textContent = top && rate > 0
-        ? `是 ${top.name}（${top.label.split('：')[0]}）的 ${Math.round((rate / top.v) * 100)}%；在 90 BPM 上约等于每拍 ${(rate / 1.5).toFixed(1)} 个音节。`
+      // 这是一整段的平均速度，和榜上的"最快一秒"不是一个口径，所以不直接算百分比
+      $('you-note').textContent = rate > 0
+        ? `这是 ${s} 秒内的平均语速，不是最快一秒的爆发；在 90 BPM 上约等于每拍 ${(rate / 1.5).toFixed(1)} 个音节。`
         : '';
     };
 

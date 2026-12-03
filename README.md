@@ -43,9 +43,8 @@ scripts/fetch-youtube.mjs  从 YouTube 抓取人物图片和视频缩略图
 |---|---|
 | `chopper` | 有来源称其为 chopper，或长期整首使用 chopping 技巧 |
 | `fast` | 快嘴：以语速、咬字清晰度为主要标签 |
-| `track` | 快歌：因个别快歌或快段落出圈，本人不以快著称 |
 
-没有可靠来源时，不要标 `chopper`。
+`style` 只接受这两个值。没有可靠来源时，不要标 `chopper`。
 
 ## 新增一位人物
 
