@@ -1,12 +1,12 @@
 ---
 title: 快嘴 ≠ Chop：先把概念分清
 kicker: 入门
-summary: 语速快不等于 chop。chop 是风格，唱 chop 的人叫 chopper；只盯着速度数字、不管吐字的做法，圈内有个带贬义的叫法"SPS kid"。
+summary: 语速快不等于 chop。chop 是风格，唱 chop 的人叫 chopper；刚入圈、只追速度的新人小孩，圈内叫"SPS kid"。
 order: 1
 keyPoints:
   - '快不等于 chop：chop 是一种"切"音节的风格，唱它的人才叫 chopper。'
   - '快嘴和 Chop 是两个层次：快嘴看速度，Chop 看整首、长期的切分，而不只是某一段快。'
-  - '只追数字、含糊吐字、靠加速的做法，圈里叫"SPS kid"，和 chopper 是两个方向。'
+  - '只追数字、含糊吐字、靠加速的新人，圈里叫"SPS kid"，和 chopper 是两个方向。'
 figure: tiers
 hue: red
 stats:
@@ -41,7 +41,7 @@ sources:
 
 ## 最极端的一种："SPS kid"
 
-SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个带贬义的说法叫 **"SPS kid"**，指只盯着语速数字的做法，常被拿来说刚入圈的新人。特点是：
+SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个带贬义的说法叫 **"SPS kid"**，专指**刚入圈的新人小孩**，特点是：
 
 - **只追求速度**，数字越高越好；
 - 为了多塞音节，**含糊吐字、甚至胡乱发音**，听不出在说什么词；
