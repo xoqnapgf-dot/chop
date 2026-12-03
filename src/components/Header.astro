@@ -114,7 +114,12 @@ const isActive = (href: string) => path.startsWith(url(href));
   btn?.addEventListener('click', () => setOpen(!!nav?.hidden));
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setOpen(false);
+    if (e.key === 'Escape' && nav && !nav.hidden) {
+      // 焦点在菜单里时，关掉菜单后把焦点还给菜单按钮，不然会停在隐藏的链接上
+      const inside = nav.contains(document.activeElement);
+      setOpen(false);
+      if (inside) btn?.focus();
+    }
     // 按 "/" 打开搜索
     const t = e.target as HTMLElement;
     if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(t.tagName) && !t.isContentEditable) {

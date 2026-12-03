@@ -346,8 +346,8 @@
   }
 }
 
-/* 系统开了"减少动态效果"：不把动画全部清零（步进器、滚动名字带、地球本身就是内容），
-   只关掉入场的上浮效果和平滑滚动，滚动文字带放慢。 */
+/* 系统开了"减少动态效果"：不把动画全部清零（步进器、地球本身就是内容，而且要读者自己点才动），
+   关掉入场的上浮效果和平滑滚动；滚动名字带只是装饰，停住不动。 */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -356,7 +356,7 @@
     animation: none !important;
   }
   .animate-marquee {
-    animation-duration: 80s;
+    animation-play-state: paused;
   }
 }
 

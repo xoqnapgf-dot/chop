@@ -20,7 +20,7 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
     <h1 class="mt-4 text-5xl font-bold md:text-7xl">曲目库</h1>
     <p class="mt-5 max-w-2xl text-lg text-ink-2">按年份排列，点封面播放。优先收录官方上传，非官方的会注明。</p>
 
-    <div class="sticky top-16 z-20 -mx-4 mt-8 border-y border-line bg-bg px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none" data-pagefind-ignore>
+    <div class="t-controls sticky top-16 z-20 -mx-4 mt-8 border-y border-line bg-bg px-4 py-3 md:static md:mx-0 md:border-0 md:bg-transparent md:p-0 md:backdrop-blur-none" data-pagefind-ignore>
       <label class="relative block">
         <span class="sr-only">搜歌名、歌手或年份</span>
         <svg viewBox="0 0 24 24" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -46,7 +46,7 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
         withArtists.map(({ t, artists }) => {
           const thumb = trackCover(t.data);
           return (
-          <article id={t.id} class="track min-w-0 scroll-mt-40 md:scroll-mt-24 max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-2" data-scene={t.data.scene} data-year={t.data.year} data-starter={t.data.starter ? '1' : undefined} data-q={`${t.data.title} ${t.data.credit} ${t.data.year ?? ''} ${t.data.album ?? ''} ${artists.map((a) => `${a.data.name} ${a.data.nameZh ?? ''}`).join(' ')}`.toLowerCase()}>
+          <article id={t.id} class="track min-w-0 max-md:rounded-2xl max-md:border max-md:border-line max-md:bg-surface max-md:p-2" data-scene={t.data.scene} data-year={t.data.year} data-starter={t.data.starter ? '1' : undefined} data-q={`${t.data.title} ${t.data.credit} ${t.data.year ?? ''} ${t.data.album ?? ''} ${artists.map((a) => `${a.data.name} ${a.data.nameZh ?? ''}`).join(' ')}`.toLowerCase()}>
             {/* 手机：先只显示一行（缩略图 + 标题），点开再显示播放器和介绍 */}
             <button type="button" class="track-head flex w-full items-center gap-3 text-left md:hidden" aria-expanded="false" aria-controls={`body-${t.id}`}>
               <span class="relative aspect-video w-28 shrink-0 overflow-hidden rounded-lg bg-black">
@@ -69,7 +69,7 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
               <span class="chip font-mono">{t.data.year ?? '年份待考'}</span>
               {t.data.confidence !== 'verified' && <Confidence level={t.data.confidence} />}
             </div>
-            <h2 class="mt-3 text-2xl font-semibold max-md:sr-only">
+            <h2 id={`song-${t.id}`} class="mt-3 text-2xl font-semibold max-md:sr-only">
               <a href={`#${t.id}`} class="hover:text-accent-text">{t.data.title}</a>
             </h2>
             <p class="mt-1 text-sm text-ink-3">{t.data.credit}{t.data.album && ` · 专辑 ${t.data.album}`}</p>
@@ -102,6 +102,15 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
     }
     .track.open .chev {
       transform: rotate(180deg);
+    }
+  }
+  /* 跳到某首歌时，手机上要让出页眉和吸顶的搜索栏（高度由脚本量出来写进 --track-offset） */
+  .track {
+    scroll-margin-top: var(--track-offset, 10rem);
+  }
+  @media (min-width: 768px) {
+    .track {
+      scroll-margin-top: 6rem;
     }
   }
   .t-btn[aria-pressed='true'] {
@@ -142,7 +151,18 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
     history.replaceState(history.state, '', (p.size ? `?${p}` : location.pathname) + location.hash);
   };
   btns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value ?? '')));
-  q.addEventListener('input', render);
+  // 关键词和排序写进地址栏，刷新或分享链接都能还原（分区已经这样做了）
+  const remember = () => {
+    const u = new URL(location.href);
+    const text = q.value.trim();
+    text ? u.searchParams.set('q', text) : u.searchParams.delete('q');
+    newest ? u.searchParams.set('sort', 'newest') : u.searchParams.delete('sort');
+    history.replaceState(history.state, '', u);
+  };
+  q.addEventListener('input', () => {
+    render();
+    remember();
+  });
   // 排序：默认最早在前，点一下反过来
   let newest = false;
   sortBtn.addEventListener('click', () => {
@@ -153,21 +173,57 @@ const scenes = Object.keys(SCENE) as (keyof typeof SCENE)[];
     keyed.sort((a, b) => (newest ? y(b.el) - y(a.el) : y(a.el) - y(b.el)) || (newest ? b.k - a.k : a.k - b.k));
     grid.append(...keyed.map((x) => x.el));
     sortBtn.textContent = newest ? '最新在前 ⇅' : '最早在前 ⇅';
+    remember();
   });
 
   // 手机上的折叠行：点一下展开 / 收起；带锚点进来时直接展开那一首
   const setOpen = (el: HTMLElement, open: boolean) => {
     el.classList.toggle('open', open);
     el.querySelector('.track-head')?.setAttribute('aria-expanded', String(open));
+    // 收起时停掉这一首：网易云的 audio 直接暂停，已经插进来的视频 iframe 重新载入一次就会停
+    if (!open) {
+      el.querySelectorAll('audio').forEach((a) => a.pause());
+      el.querySelectorAll('iframe').forEach((f) => (f.src = f.src));
+    }
   };
   items.forEach((el) => el.querySelector('.track-head')?.addEventListener('click', () => setOpen(el, !el.classList.contains('open'))));
-  const openHash = () => {
-    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (el && el.classList.contains('track')) setOpen(el, true);
+  // 同一时间只放一首：一首开始播，其他正在播的 audio 暂停（play 事件不冒泡，用捕获）
+  document.addEventListener(
+    'play',
+    (e) => document.querySelectorAll('audio').forEach((a) => a !== e.target && a.pause()),
+    true,
+  );
+
+  // 手机上吸顶的搜索栏有多高，锚点就要让出多少
+  const controls = document.querySelector<HTMLElement>('.t-controls');
+  const measure = () => {
+    const h = controls && getComputedStyle(controls).position === 'sticky' ? controls.offsetHeight : 0;
+    document.documentElement.style.setProperty('--track-offset', `${64 + h + 16}px`);
   };
+  measure();
+  addEventListener('resize', measure);
+
+  // 锚点可能指向整首（#id），也可能是搜索结果里的标题（#song-id），都展开那一首并滚到它
+  const openHash = () => {
+    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const el = target ? target.closest<HTMLElement>('article.track') : null;
+    if (!el) return;
+    if (el.style.display === 'none') {
+      q.value = '';
+      apply('');
+    }
+    setOpen(el, true);
+    requestAnimationFrame(() => el.scrollIntoView({ block: 'start' }));
+  };
+
+  // 从地址栏还原关键词和排序；带锚点进来时不做筛选，保证那首歌可见
+  const params = new URLSearchParams(location.search);
+  if (!location.hash) {
+    q.value = params.get('q') ?? '';
+    if (params.get('sort') === 'newest') sortBtn.click();
+    const initial = params.get('scene');
+    initial ? apply(initial) : render();
+  }
   openHash();
   addEventListener('hashchange', openHash);
-  const initial = new URLSearchParams(location.search).get('scene');
-  // 带锚点直接跳到某首歌时，不做筛选，保证那首歌可见
-  if (initial && !location.hash) apply(initial);
 </script>

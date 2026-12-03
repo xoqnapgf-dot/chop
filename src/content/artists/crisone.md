@@ -21,7 +21,7 @@ speed:
     syllables: 18
     seconds: 1.056
     confidence: verified
-    note: '18 ÷ 1.056 ≈ 17.04。NahDah 文档按官方歌词列出的音节是"i-na-ka-da-lub-ha-sa-na-ma-ka-ta-wa-lang-ma-ka-ta-lo-pa"。他在这首里唱第四段，也是最后一段。'
+    note: '18 ÷ 1.056 ≈ 17.045，NahDah 记为 17.04。NahDah 文档按官方歌词列出的音节是"i-na-ka-da-lub-ha-sa-na-ma-ka-ta-wa-lang-ma-ka-ta-lo-pa"。他在这首里唱第四段，也是最后一段。'
     sources:
       - { title: 'NahDah Vebb – Top 150 Fastest Rappers（2023）逐条测算文档', url: 'https://docs.google.com/document/d/1inMqOs_9LQzq-AiatVcLJPOOYKkwP2cm0u8O0-RPTHA' }
       - { title: 'YouTube – "CONQUEROR HAKI" - BRADTHUGS, NOSRAM, JUMPER, CRIS ONE（2022-02-14）', url: 'https://www.youtube.com/watch?v=LJtOjMsJdDk' }

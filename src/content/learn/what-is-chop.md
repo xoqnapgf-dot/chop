@@ -1,12 +1,12 @@
 ---
 title: 快嘴 ≠ Chop：先把概念分清
 kicker: 入门
-summary: 语速快不等于 chop。chop 是风格，唱 chop 的人叫 chopper；刚入圈、只追速度的新人小孩，圈内叫"SPS kid"。
+summary: 语速快不等于 chop。chop 是风格，唱 chop 的人叫 chopper；只盯着速度数字、不管吐字的做法，圈内有个带贬义的叫法"SPS kid"。
 order: 1
 keyPoints:
   - '快不等于 chop：chop 是一种"切"音节的风格，唱它的人才叫 chopper。'
   - '快嘴和 Chop 是两个层次：快嘴看速度，Chop 看整首、长期的切分，而不只是某一段快。'
-  - '只追数字、含糊吐字、靠加速的新人，圈里叫"SPS kid"，和 chopper 是两个方向。'
+  - '只追数字、含糊吐字、靠加速的做法，圈里叫"SPS kid"，和 chopper 是两个方向。'
 figure: tiers
 hue: red
 stats:
@@ -41,7 +41,7 @@ sources:
 
 ## 最极端的一种："SPS kid"
 
-SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个带贬义的说法叫 **"SPS kid"**，专指**刚入圈的新人小孩**，特点是：
+SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个带贬义的说法叫 **"SPS kid"**，指只盯着语速数字的做法，常被拿来说刚入圈的新人。特点是：
 
 - **只追求速度**，数字越高越好；
 - 为了多塞音节，**含糊吐字、甚至胡乱发音**，听不出在说什么词；
@@ -52,7 +52,7 @@ SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个�
 <figcaption>SPS kid 和 chopper 的区别</figcaption>
 <div class="mf-vs-head"><span></span><b>SPS kid</b><b>Chopper</b></div>
 <div class="mf-vs-row"><span>追什么</span><p>数字越高越好</p><p>快，而且清楚</p></div>
-<div class="mf-vs-row"><span>吐字</span><p>含糊，甚至胡乱发音</p><p>每个音节都是词</p></div>
+<div class="mf-vs-row"><span>吐字</span><p>含糊，甚至胡乱发音</p><p>吐字清楚，能对上歌词</p></div>
 <div class="mf-vs-row"><span>手段</span><p>剪辑拼接、后期加速</p><p>有 flow，现场也唱得出来</p></div>
 <div class="mf-vs-row"><span>取样</span><p>只挑最快的 1 秒</p><p>整首、长期地切</p></div>
 </figure>
@@ -72,9 +72,9 @@ SPS 是 syllables per second（每秒音节数）。海外 chopper 圈里有个�
 <div class="mf-row"><span class="mf-l">Nihilist<small>听众测</small></span><span class="mf-bar"><i style="--w:43.8%"></i></span><b>17.7–21.9</b></div>
 </figure>
 
-所以 SPS kid 和 chopper 正好是两个方向：**chopper 快，而且每个音节都是词、有 flow、能现场唱出来**；SPS kid 只剩一个数字。
+所以 SPS kid 和 chopper 正好是两个方向：**chopper 快，而且吐字清楚、能对上歌词、有 flow、能现场唱出来**；SPS kid 只剩一个数字。
 
-一个对照的例子：德州的 [Crucified](../../choppers/crucified/) 被质疑"加速"和"乱吐字"后，录了一段现场视频（46 秒 799 个音节），并公开了歌词，证明自己每个音节都是词。
+一个对照的例子：德州的 [Crucified](../../choppers/crucified/) 被质疑"加速"和"乱吐字"后，录了一段现场视频（46 秒 799 个音节），并公开了歌词，让人能逐句对上他唱的内容。
 
 ## 为什么中文圈常把它们混在一起
 

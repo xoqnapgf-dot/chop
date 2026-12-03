@@ -138,13 +138,16 @@ const span = Array.from({ length: y1 - y0 + 1 }, (_, i) => y0 + i);
   }
   .chrono-cell {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 2px;
-    height: 1.35rem;
+    min-height: 1.35rem;
+    align-content: center;
     align-items: center;
     border-left: 1px dashed color-mix(in oklab, var(--line) 70%, transparent);
   }
   .chrono-dot {
+    flex-shrink: 0;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 999px;

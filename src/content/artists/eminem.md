@@ -78,7 +78,7 @@ Eminem 本名 Marshall Bruce Mathers III，1972 年生，在底特律长大。�
 
 | 年份 | 作品 | 说明 |
 |---|---|---|
-| 2013 | 《Rap God》 | 6 分 03 秒 1,560 个单词，吉尼斯"单词数最多的热门单曲"。4 分 26 秒开始那段 16.3 秒 157 个音节，约 9.6 音节/秒，歌词里他自己管这叫"超音速" |
+| 2013 | 《Rap God》 | 6 分 04 秒 1,560 个单词，吉尼斯"单词数最多的热门单曲"。4 分 26 秒开始那段 16.3 秒 157 个音节，约 9.6 音节/秒，歌词里他自己管这叫"超音速" |
 | 2014 | 《Calm Down》（Busta Rhymes） | 两人你来我往，各唱了两分半左右 |
 | 2015 | 《Speedom (WWC2)》（Tech N9ne） | 《Worldwide Choppers》的续作，和 Tech N9ne、Krizz Kaliko 同台 |
 | 2018 | 《Majesty》（Nicki Minaj） | 客串段落，Genius 数的是 12 秒 123 个音节 |

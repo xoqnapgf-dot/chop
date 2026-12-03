@@ -21,7 +21,7 @@ speed:
     window: burst
     syllables: 24
     seconds: 1.1
-    confidence: verified
+    confidence: pending
     note: '24 ÷ 1.1 ≈ 21.8，排在五里亭亭长 2022 年世界榜的第 1 名，评语说他是"目前世界上最快的人"。他 2021 年搬运这段时给的是 22.4，SPS wiki 写的是 23.14，几家都在 22 上下。比起 19.88 那个含换气的整段平均，这个数更能代表他开口唱的速度。'
     sources:
       - { title: 'B站 – 五里亭亭长：2022世界语速排行榜（2022-05-01）', url: 'https://www.bilibili.com/video/BV1ZY4y1k7a1/' }

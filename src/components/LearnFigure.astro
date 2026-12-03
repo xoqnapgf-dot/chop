@@ -52,7 +52,7 @@ const gMax = 21;
                 <span class="block text-sm text-ink">{t.text}</span>
                 <span class="block truncate text-xs text-ink-3">{t.eg}</span>
               </span>
-              <span class="meter" aria-label={`切音节程度 ${t.level}/2`}>
+              <span class="meter" role="img" aria-label={`切音节程度 ${t.level}/2`}>
                 {[1, 2].map((n) => <i class:list={{ on: n <= t.level }} />)}
               </span>
             </li>

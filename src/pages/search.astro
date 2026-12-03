@@ -9,7 +9,8 @@ import { url } from '@/lib/url';
     <h1 class="mt-4 text-5xl font-bold md:text-7xl">搜索</h1>
     <div id="search" class="mt-10 max-w-3xl" data-bundle={url('pagefind/')}></div>
     <noscript><p class="mt-6 text-ink-3">搜索需要开启 JavaScript。</p></noscript>
-    <p id="search-dev" class="mt-6 hidden max-w-3xl text-sm text-ink-3">开发模式下没有搜索索引，运行 <code>npm run build</code> 后用 <code>npm run preview</code> 查看。</p>
+    <p id="search-fail" class="mt-6 hidden max-w-3xl text-ink-2">搜索暂时没加载出来。<a class="link-u text-ink" href={url('search/')}>刷新重试</a>，或者先到<a class="link-u text-ink" href={url('choppers/')}>人物库</a>、<a class="link-u text-ink" href={url('tracks/')}>曲目库</a>里按名字找。</p>
+    {import.meta.env.DEV && <p id="search-dev" class="mt-2 hidden max-w-3xl text-sm text-ink-3">开发模式下没有搜索索引，运行 <code>npm run build</code> 后用 <code>npm run preview</code> 查看。</p>}
   </section>
 </Base>
 
@@ -71,6 +72,7 @@ import { url } from '@/lib/url';
         }
       }
     } catch {
+      document.getElementById('search-fail')?.classList.remove('hidden');
       document.getElementById('search-dev')?.classList.remove('hidden');
     }
   }

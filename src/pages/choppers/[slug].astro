@@ -12,6 +12,7 @@ import { artistPhoto, artistBanner, artistColor, artistMedia } from '@/lib/media
 import { COUNTRY, SPEED_KIND, UNIT, SCENE, STYLE, WINDOW, displayName, placeLabel } from '@/lib/labels';
 import { url } from '@/lib/url';
 import nd24 from '@/data/nahdah-2024-countries.json';
+import { ND24_ALIAS } from '@/lib/nd24';
 import { collabPairs, collabHref, collabYear } from '@/lib/collabs';
 import { seriesOf, member, epDate } from '@/lib/series';
 
@@ -81,7 +82,6 @@ const fmt = (d: string) => {
 };
 
 // NahDah 2024「每个国家最快的一位」：这个人是否是某国的代表（表里个别名字和档案名不同）
-const ND24_ALIAS: Record<string, string> = { '6fbh': 'kvr' };
 const nd24Row = nd24.find((r) => (ND24_ALIAS[r.rapper.toLowerCase()] ?? r.rapper.toLowerCase()) === id || r.rapper.toLowerCase() === data.name.toLowerCase());
 const nd24Rank = nd24Row ? nd24.indexOf(nd24Row) + 1 : 0;
 

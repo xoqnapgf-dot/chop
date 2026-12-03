@@ -78,7 +78,26 @@ const minutes = Math.max(1, Math.round((entry.body ?? '').replace(/\s+/g, '').le
     }
 
     <div class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_240px]">
-      <div class="prose-chop max-w-3xl min-w-0"><Content /></div>
+      <div class="min-w-0">
+        {
+          /* 手机上右侧目录不显示，在正文前放一个可展开的目录 */
+          toc.length > 1 && (
+            <details class="toc-mobile mb-8 max-w-3xl rounded-2xl border border-line bg-surface lg:hidden">
+              <summary class="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-semibold">
+                本文目录 <span class="font-mono text-xs text-ink-3">{toc.length} 节</span>
+              </summary>
+              <ol class="grid gap-1 border-t border-line px-4 py-3 text-sm">
+                {toc.map((h) => (
+                  <li>
+                    <a href={`#${h.slug}`} class="block py-1.5 text-ink-2 hover:text-ink">{h.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )
+        }
+        <div class="prose-chop max-w-3xl min-w-0"><Content /></div>
+      </div>
       {
         toc.length > 0 && (
           <nav class="hidden lg:block" aria-label="目录">

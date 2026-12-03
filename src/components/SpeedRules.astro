@@ -50,7 +50,7 @@ const faq = [
     q: '窗口要多长？',
     short: '至少 0.7 秒；满 1 秒含金量最高。',
     viz: 'ruler',
-    a: '圈里一般要求至少 0.7 秒；太短的片段，几个弹舌音就能把数字抬上去，容易不被认可。满 1 秒不是公认标准，但含金量最高，NahDah 的榜就要求满 1 秒：15 ÷ 1.000 和 14 ÷ 0.933 都约等于 15，但后者实际只唱了 14 个音节，除以小数会把数字放大。',
+    a: '圈里一般要求至少 0.7 秒；太短的片段，几个弹舌音就能把数字抬上去，容易不被认可。满 1 秒不是公认标准，但含金量最高，NahDah 的榜就要求满 1 秒：15 ÷ 1.000 和 14 ÷ 0.933 换算到每秒都约等于 15，算术没错，但后者窗口不足 1 秒，片段越短，起止点差一点误差就越大，所以这类榜单不收。',
   },
   {
     q: '片段从哪剪到哪？',
@@ -113,7 +113,7 @@ const faq = [
     <article class="rule card p-6">
       <span class="num">03</span>
       <h3 class="mt-2 text-xl font-semibold">窗口至少 0.7 秒，满 1 秒最硬</h3>
-      <p class="mt-2 text-sm text-ink-2">太短的片段，几个弹舌音就能凑出高数字，容易不被认可。满 1 秒不是公认标准，但含金量最高：下面两个结果都是 15，只有上面那个真唱了 15 个音节。</p>
+      <p class="mt-2 text-sm text-ink-2">太短的片段，几个弹舌音就能凑出高数字，容易不被认可。满 1 秒不是公认标准，但含金量最高：下面两段换算到每秒都是 15，但第二段不足 1 秒，不符合 NahDah 那种要求满 1 秒的榜单。</p>
       <div class="viz mt-5 grid gap-3 font-mono text-xs">
         <div>
           <p class="dots" style="--n:15">{Array.from({ length: 15 }, () => <i class="on" />)}</p>
@@ -121,7 +121,7 @@ const faq = [
         </div>
         <div>
           <p class="dots" style="--n:15">{Array.from({ length: 15 }, (_, i) => <i class:list={{ on: i < 14 }} />)}</p>
-          <p class="mt-1"><span class="text-critical">✗</span> 14 ÷ 0.933 ≈ 15 <span class="text-ink-3">（被小数放大）</span></p>
+          <p class="mt-1"><span class="text-critical">✗</span> 14 ÷ 0.933 ≈ 15 <span class="text-ink-3">（不足 1 秒，不收）</span></p>
         </div>
       </div>
     </article>
@@ -293,6 +293,13 @@ const faq = [
   .rule {
     position: relative;
     border-top: 3px solid var(--rc, var(--accent));
+  }
+  /* 手机上规则说明正文不小于 16px */
+  @media (max-width: 640px) {
+    .rule > p {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
   }
   .num {
     font-family: var(--font-display);
